@@ -88,6 +88,10 @@ attempts and would be forgotten on restart.
 A replay keeps the idempotency key and the attempt counter, and only raises the limit. The counter
 is what tells the dispatcher that the order may already exist.
 
+The wait grows only with *counted* failures. An earlier version used the total number of attempts,
+so rate-limited messages waited far too long after their next real error. The demo showed it: 40
+orders took 38.8 s before the fix and 17.8 s after it (one run each).
+
 **Known weakness.** In a long ERP outage every message uses up its attempts and must be replayed. A
 circuit breaker that pauses sending would be the next improvement.
 
