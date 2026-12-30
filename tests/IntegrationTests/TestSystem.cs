@@ -81,7 +81,7 @@ public sealed class TestSystem : IAsyncDisposable
         var shop = new HttpShopClient(Http(Options.ShopUrl!));
         var store = new ImportStore(Db, Options);
         var outbox = new Outbox(Db, Options);
-        var policy = new RetryPolicy(Options.RetryBaseDelay, Options.RetryMaxDelay);
+        var policy = new RetryPolicy(Options.MaxAttempts, Options.RetryBaseDelay, Options.RetryMaxDelay);
         return new SyncNode(erp, shop, store, outbox, new Importer(shop, erp, store),
             new Dispatcher(outbox, erp, shop, policy, NullLogger<Dispatcher>.Instance),
             new Reconciler(shop, erp, outbox, Db, Options));

@@ -27,7 +27,7 @@ public class Dispatcher(Outbox outbox, IErpClient erp, IShopClient shop, RetryPo
         {
             // An unexpected exception is retried like a transient one; if it is a real bug, the attempts run out.
             var remote = e as RemoteCallException;
-            var decision = retryPolicy.Decide(remote?.Kind ?? FailureKind.Transient, message.Attempts,
+            var decision = retryPolicy.Decide(remote?.Kind ?? FailureKind.Transient,
                 message.AttemptLimit - message.Attempts, remote?.RetryAfter);
 
             if (decision.Step == NextStep.GiveUp)

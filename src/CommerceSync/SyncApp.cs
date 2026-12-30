@@ -27,7 +27,7 @@ public static class SyncApp
         builder.Services.AddSingleton(s =>
         {
             var options = s.GetRequiredService<SyncOptions>();
-            return new RetryPolicy(options.RetryBaseDelay, options.RetryMaxDelay);
+            return new RetryPolicy(options.MaxAttempts, options.RetryBaseDelay, options.RetryMaxDelay);
         });
         builder.Services.AddSingleton<Importer>();
         builder.Services.AddSingleton<Dispatcher>();
