@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CommerceSync/CommerceSync.csproj" />
+    <Project Path="src/Demo/Demo.csproj" />
+    <Project Path="src/FakeErp/FakeErp.csproj" />
+    <Project Path="src/FakeShop/FakeShop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/IntegrationTests/IntegrationTests.csproj" />
+    <Project Path="tests/UnitTests/UnitTests.csproj" />
+  </Folder>
+</Solution>
