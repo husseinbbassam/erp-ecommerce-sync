@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.100" />
+    <PackageReference Include="Npgsql" Version="11.0.0" />
+    <EmbeddedResource Include="Storage/schema.sql" LogicalName="schema.sql" />
+  </ItemGroup>
+
+</Project>
