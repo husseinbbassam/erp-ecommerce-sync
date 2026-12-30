@@ -1,7 +1,6 @@
 name: erp-commerce-sync
 
 x-app: &app
-  image: erp-commerce-sync:local
   build: .
   mem_limit: 256m
 
