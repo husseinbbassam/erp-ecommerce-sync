@@ -1,0 +1,56 @@
+name: erp-commerce-sync
+
+x-app: &app
+  image: erp-commerce-sync:local
+  build: .
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: demo-only
+    # In memory, because the fake ERP and shop also forget everything when they stop.
+    tmpfs: /var/lib/postgresql/data
+    healthcheck:
+      test: pg_isready -U postgres -h 127.0.0.1
+      interval: 1s
+      retries: 60
+
+  erp:
+    <<: *app
+    command: dotnet FakeErp/FakeErp.dll
+    ports: ["127.0.0.1:47180:8080"]
+
+  shop:
+    <<: *app
+    command: dotnet FakeShop/FakeShop.dll
+    ports: ["127.0.0.1:47181:8080"]
+
+  sync:
+    <<: *app
+    command: dotnet CommerceSync/CommerceSync.dll
+    ports: ["127.0.0.1:47182:8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      erp: { condition: service_started }
+      shop: { condition: service_started }
+    environment:
+      Sync__Database: Host=postgres;Username=postgres;Password=demo-only
+      Sync__ErpUrl: http://erp:8080
+      Sync__ShopUrl: http://shop:8080
+      # Shorter than the defaults, so the demo does not have to wait.
+      Sync__PollInterval: "00:00:01"
+      Sync__HttpTimeout: "00:00:03"
+      Sync__Lease: "00:00:10"
+      Sync__RetryBaseDelay: "00:00:00.500"
+      Sync__ReconcileConfirmDelay: "00:00:03"
+
+  demo:
+    <<: *app
+    command: dotnet Demo/Demo.dll
+    depends_on:
+      sync: { condition: service_started }
+    environment:
+      ERP_URL: http://erp:8080
+      SHOP_URL: http://shop:8080
+      SYNC_URL: http://sync:8080
