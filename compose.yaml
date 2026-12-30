@@ -3,10 +3,12 @@ name: erp-commerce-sync
 x-app: &app
   image: erp-commerce-sync:local
   build: .
+  mem_limit: 256m
 
 services:
   postgres:
     image: postgres:17-alpine
+    mem_limit: 256m
     environment:
       POSTGRES_PASSWORD: demo-only
     # In memory, because the fake ERP and shop also forget everything when they stop.
